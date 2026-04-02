@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysqldb
+spec:
+  selector:
+    app: mysqldb
+  ports:
+    - port: 3306
+      targetPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cse-springboot-service
+spec:
+  selector:
+    app: cse-springboot
+  ports:
+    - port: 8085
+      targetPort: 8085

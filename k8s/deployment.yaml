@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysqldb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysqldb
+  template:
+    metadata:
+      labels:
+        app: mysqldb
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "Syam@8056"
+            - name: MYSQL_DATABASE
+              value: "springbootkuberstore"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cse-springboot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cse-springboot
+  template:
+    metadata:
+      labels:
+        app: cse-springboot
+    spec:
+      containers:
+        - name: cse-springboot
+          image: syampraveenl7/cse-docker-compose:latest
+          ports:
+            - containerPort: 8085
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysqldb:3306/springbootkuberstore"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "root"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "Syam@8056"

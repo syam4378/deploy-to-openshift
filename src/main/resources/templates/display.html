@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Display Data</title>
+<style>
+  .center {
+    margin: auto;
+    width: 60%;
+    border: 3px solid #73AD21;
+    padding: 5px;
+  }
+  .even-row { color: black; background-color: cyan; }
+  .odd-row { color: blue; }
+</style>
+</head>
+<body>
+<h2 style="text-align:center">Student Records</h2>
+<table border="1" class="center">
+  <thead>
+    <tr>
+      <th>Sr No</th><th>ID</th><th>Name</th>
+      <th>City</th><th>College</th><th>Branch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="dp2,cnt:${info}"
+        th:classappend="${cnt.odd} ? 'odd-row' : 'even-row'">
+      <td th:text="${cnt.count}"></td>
+      <td th:text="${dp2.id}"></td>
+      <td th:text="${dp2.name}"></td>
+      <td th:text="${dp2.city}"></td>
+      <td th:text="${dp2.college}"></td>
+      <td th:text="${dp2.branch}"></td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
